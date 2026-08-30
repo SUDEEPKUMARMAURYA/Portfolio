@@ -4,6 +4,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import logo from "../../assets/images/logo1.webp";
 
 import { navigationLinks } from "../../data/navigation";
 
@@ -47,13 +48,13 @@ function Navbar() {
             onClick={handleNavClick}
             className="group flex items-center gap-3"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-sm font-bold text-cyan-400 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/15">
-              SK
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 font-bold text-cyan-400 transition-all duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/15">
+              <img src={logo} alt="SK" className="rounded-xl" />
             </span>
 
             <div className="hidden sm:block">
               <p className="text-sm font-bold text-white">
-                Sudeep Kumar
+                Sudeep Kumar Maurya
               </p>
 
               <p className="text-[11px] text-slate-600">

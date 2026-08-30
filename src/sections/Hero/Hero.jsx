@@ -1,18 +1,19 @@
-// import {
-//   ArrowDown,
-//   ArrowRight,
-//   Github,
-//   Linkedin,
-//   Mail,
-// } from "lucide-react";
-
+import { useTypewriter, Cursor } from "react-simple-typewriter";
 import { heroData } from "./hero.data";
+import { BiDownArrowCircle } from "react-icons/bi";
 
 function Hero() {
+  const [text] = useTypewriter({
+    words: heroData.role,
+    loop: true,
+    typeSpeed: 80,
+    deleteSpeed: 80,
+    delaySpeed: 1500,
+  });
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-20"
+      className="relative flex min-h-screen items-center overflow-hidden pt-5"
     >
       {/* Background Effects */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -33,13 +34,12 @@ function Hero() {
         }}
       />
 
-      <div className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-6 py-12 lg:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
-
           {/* Left Content */}
           <div>
             {/* Greeting */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-4 py-2">
+            <div className="mt-8 mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-4 py-2">
               <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
 
               <span className="text-sm font-medium text-cyan-300">
@@ -57,31 +57,25 @@ function Hero() {
             </h1>
 
             {/* Role */}
-            <h2 className="mt-5 text-2xl font-semibold sm:text-3xl">
-              <span className="text-slate-300">
-                {heroData.role}
-              </span>
-              <span className="text-cyan-400">.</span>
+            <h2 className="mt-5 min-h-[40px] text-2xl font-semibold sm:text-3xl">
+              <span className="text-slate-300">{text}</span>
+
+              <Cursor cursorStyle="|" cursorColor="#22d3ee" />
             </h2>
 
             {/* Description */}
-            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
               {heroData.description}
             </p>
 
             {/* CTA Buttons */}
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-
               <a
                 href={heroData.primaryButton.href}
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-6 py-3.5 font-semibold text-slate-950 transition-all duration-300 hover:bg-cyan-300 hover:shadow-lg hover:shadow-cyan-400/20"
               >
                 {heroData.primaryButton.label}
 
-                {/* <ArrowRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                /> */}
               </a>
 
               <a
@@ -95,46 +89,26 @@ function Hero() {
 
             {/* Social Links */}
             <div className="mt-8 flex items-center gap-3">
-              <span className="mr-2 text-sm text-slate-500">
-                Connect:
-              </span>
+              <span className="mr-2 text-sm text-slate-500">Connect:</span>
 
-              <a
-                href="https://github.com/"
+             {heroData.socialConnect.map((social)=>(
+               <a
+                href={social.link}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="GitHub"
+                aria-label={social.label}
                 className="rounded-full border border-white/10 bg-white/5 p-3 text-slate-400 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:text-cyan-400"
               >
-                {/* <Github size={18} /> */}
+                {social.icon}
               </a>
-
-              <a
-                href="https://linkedin.com/"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="rounded-full border border-white/10 bg-white/5 p-3 text-slate-400 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:text-cyan-400"
-              >
-                {/* <Linkedin size={18} /> */}
-              </a>
-
-              <a
-                href="mailto:your-email@example.com"
-                aria-label="Email"
-                className="rounded-full border border-white/10 bg-white/5 p-3 text-slate-400 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:text-cyan-400"
-              >
-                {/* <Mail size={18} /> */}
-              </a>
+             ))}
             </div>
           </div>
 
           {/* Right Side */}
           <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:ml-auto">
-
             {/* Main Developer Card */}
             <div className="relative rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl backdrop-blur-xl">
-
               {/* Top Bar */}
               <div className="mb-8 flex items-center justify-between">
                 <div className="flex gap-2">
@@ -143,52 +117,34 @@ function Hero() {
                   <span className="h-3 w-3 rounded-full bg-green-400/80" />
                 </div>
 
-                <span className="text-xs text-slate-500">
-                  developer.js
-                </span>
+                <span className="text-xs text-slate-500">developer.js</span>
               </div>
 
               {/* Code */}
               <div className="font-mono text-sm leading-8">
                 <p>
                   <span className="text-purple-400">const</span>{" "}
-                  <span className="text-cyan-300">developer</span>{" "}
-                  = {"{"}
+                  <span className="text-cyan-300">developer</span> = {"{"}
                 </p>
 
                 <p className="pl-5">
                   <span className="text-slate-500">name:</span>{" "}
-                  <span className="text-green-300">
-                    "Sudeep"
-                  </span>
-                  ,
+                  <span className="text-green-300">"Sudeep"</span>,
                 </p>
 
                 <p className="pl-5">
                   <span className="text-slate-500">role:</span>{" "}
-                  <span className="text-green-300">
-                    "Software Developer"
-                  </span>
-                  ,
+                  <span className="text-green-300">"Software Developer"</span>,
                 </p>
 
                 <p className="pl-5">
-                  <span className="text-slate-500">
-                    stack:
-                  </span>{" "}
-                  <span className="text-green-300">
-                    "React + Node"
-                  </span>
-                  ,
+                  <span className="text-slate-500">stack:</span>{" "}
+                  <span className="text-green-300">"React + Node"</span>,
                 </p>
 
                 <p className="pl-5">
-                  <span className="text-slate-500">
-                    passion:
-                  </span>{" "}
-                  <span className="text-green-300">
-                    "Building"
-                  </span>
+                  <span className="text-slate-500">passion:</span>{" "}
+                  <span className="text-green-300">"Building"</span>
                 </p>
 
                 <p>{"}"}</p>
@@ -204,49 +160,35 @@ function Hero() {
                   </span>
                 </div>
 
-                <span className="text-xs text-slate-500">
-                  2026
-                </span>
+                <span className="text-xs text-slate-500">2026</span>
               </div>
             </div>
 
             {/* Floating Badge */}
             <div className="absolute -bottom-5 -left-5 rounded-2xl border border-white/10 bg-slate-900/90 px-5 py-4 shadow-xl backdrop-blur-xl">
-              <p className="text-xs text-slate-500">
-                Focus
-              </p>
+              <p className="text-xs text-slate-500">Focus</p>
 
-              <p className="mt-1 font-semibold text-white">
-                Clean & Scalable
-              </p>
+              <p className="mt-1 font-semibold text-white">Clean & Scalable</p>
             </div>
 
             <div className="absolute -right-4 -top-5 rounded-2xl border border-cyan-400/20 bg-cyan-400/10 px-5 py-4 shadow-xl backdrop-blur-xl">
-              <p className="text-xs text-cyan-300">
-                Stack
-              </p>
+              <p className="text-xs text-cyan-300">Stack</p>
 
-              <p className="mt-1 font-semibold text-white">
-                MERN
-              </p>
+              <p className="mt-1 font-semibold text-white">MERN</p>
             </div>
           </div>
         </div>
 
         {/* Stats */}
-        <div className="mt-20 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
           {heroData.stats.map((stat) => (
             <div
               key={stat.label}
               className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-300 hover:border-cyan-400/20 hover:bg-white/[0.04]"
             >
-              <p className="text-2xl font-bold text-white">
-                {stat.value}
-              </p>
+              <p className="text-2xl font-bold text-white">{stat.value}</p>
 
-              <p className="mt-1 text-sm text-slate-500">
-                {stat.label}
-              </p>
+              <p className="mt-1 text-sm text-slate-500">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -254,17 +196,15 @@ function Hero() {
         {/* Scroll Indicator */}
         <a
           href="#about"
-          className="mx-auto mt-16 flex w-fit flex-col items-center gap-2 text-slate-500 transition-colors hover:text-cyan-400"
+          className="mx-auto mt-10 flex w-fit flex-col items-center gap-2 text-slate-500 transition-colors hover:text-cyan-400"
           aria-label="Scroll to About section"
         >
-          <span className="text-xs uppercase tracking-[0.25em]">
-            Scroll
-          </span>
+          <span className="text-xs uppercase tracking-[0.25em]">Scroll</span>
 
-          {/* <ArrowDown
+          <BiDownArrowCircle
             size={18}
             className="animate-bounce"
-          /> */}
+          />
         </a>
       </div>
     </section>

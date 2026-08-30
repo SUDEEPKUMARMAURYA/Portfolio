@@ -5,7 +5,7 @@ function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-t border-white/5 bg-slate-950 py-24 sm:py-32"
+      className="relative overflow-hidden border-t border-white/5 bg-slate-950 py-24 sm:py-20"
     >
       {/* Background Glow */}
       <div className="absolute left-0 top-1/3 h-72 w-72 rounded-full bg-cyan-500/5 blur-3xl" />
